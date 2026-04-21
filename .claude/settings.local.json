@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p assets data scripts)",
+      "Bash(mkdir -p assets/models assets/textures assets/audio assets/shaders)",
+      "Bash(mkdir -p assets/audio/music assets/audio/sfx)",
+      "Bash(mkdir -p data/abilities data/items data/stats data/dialogue)",
+      "Bash(mkdir -p scenes/player scenes/enemies scenes/companions scenes/levels scenes/ui)",
+      "Bash(bash -c \"cd '/c/Users/AaronArnold/OneDrive - Gecko Green/Documents/gameForChange/massive Age 2/admiring-lalande-b6296f' && pwd && touch test.txt && ls -la test.txt\")"
+    ]
+  }
+}

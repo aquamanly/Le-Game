@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://b3blm2fgdwycx"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_c4yqa"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w8qo2"]
+height = 1.8
+radius = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_player"]
+albedo_color = Color(0.2, 0.6, 0.8, 1)
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_c4yqa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_w8qo2")
+
+[node name="ModelPivot" type="Node3D" parent="."]
+
+[node name="PlayerModel" type="MeshInstance3D" parent="ModelPivot"]
+mesh = CapsuleMesh(0.4, 1.8)
+material/0 = SubResource("StandardMaterial3D_player")
+
+[node name="CameraRig" type="Node3D" parent="."]
+position = Vector3(0, 1.6, 0)
+
+[node name="PitchPivot" type="Node3D" parent="CameraRig"]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig/PitchPivot"]
+spring_length = 3.0
+margin = 0.05
+collision_mask = 1
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/PitchPivot/SpringArm3D"]
+current = true
+fov = 70.0

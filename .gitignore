@@ -1,0 +1,23 @@
+# Godot 4 build artifacts and cache
+.godot/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Builds and exports
+/builds/
+/exports/
+*.exe
+*.dmg
+*.app/
+*.pck
+
+# Mono/C# build files
+.mono/
+mono_crash.*.json
